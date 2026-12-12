@@ -277,6 +277,19 @@ jobs:
         working-directory: android
         run: gradle assembleDebug
 
+      - name: Generate Android icons from packaging/icon-512.png
+        run: |
+          if [ -f packaging/icon-512.png ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for pair in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+              DIR="android/app/src/main/res/mipmap-${pair%%:*}"
+              SIZE="${pair##*:}"
+              mkdir -p "$DIR"
+              rm -f "$DIR/ic_launcher_round.png"
+              convert packaging/icon-512.png -resize "${SIZE}x${SIZE}" "$DIR/ic_launcher.png"
+            done
+          fi
+
       - name: Rename artifact
         run: cp android/app/build/outputs/apk/debug/app-debug.apk "$APP_NAME-android.apk"
 
