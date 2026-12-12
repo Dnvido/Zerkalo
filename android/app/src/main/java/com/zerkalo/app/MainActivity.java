@@ -27,7 +27,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.zxing.integration.android.Intents;
+
 
 /**
  * Zerkalo — тонкая WebView-обёртка над сервером на ПК.
@@ -211,8 +211,9 @@ public class MainActivity extends Activity {
         }
         // Свой экран сканера — без внешних интентов и вылетов
         Intent intent = new Intent(this, ScannerActivity.class);
-        intent.putExtra(Intents.Scan.PROMPT_MESSAGE, "Наведите на QR из Zerkalo");
-        intent.putExtra(Intents.Scan.BEEP_ENABLED, false);
+        // Значения констант zxing Intents.Scan (PROMPT_MESSAGE / BEEP_ENABLED / SCAN_RESULT)
+        intent.putExtra("PROMPT_MESSAGE", "Наведите на QR из Zerkalo");
+        intent.putExtra("BEEP_ENABLED", false);
         startActivityForResult(intent, REQ_SCAN);
     }
 
@@ -265,7 +266,7 @@ public class MainActivity extends Activity {
         }
         if (requestCode == REQ_SCAN) {
             String url = (resultCode == RESULT_OK && data != null)
-                    ? data.getStringExtra(Intents.Scan.RESULT) : null;
+                    ? data.getStringExtra("SCAN_RESULT") : null;
             if (url != null) {
                 url = url.trim();
                 if (url.startsWith("http")) connect(url);
