@@ -1,4 +1,4 @@
-# Zertsalo — сборка релизов (Windows exe + macOS dmg + Android apk)
+# Zerkalo — сборка релизов (Windows exe + macOS dmg + Android apk)
 #
 # Как пользоваться:
 #   1. Положите этот файл в репозиторий:  .github/workflows/release.yml
@@ -7,10 +7,10 @@
 #   4. Запушьте тег версии:
 #        git tag v0.1.0 && git push origin v0.1.0
 #   5. Actions сам соберёт и создаст GitHub Release с файлами:
-#        Zertsalo-windows-x86_64.zip   (Zertsalo.exe + README.txt)
-#        Zertsalo-macos-x86_64.dmg     (Intel Mac)
-#        Zertsalo-macos-arm64.dmg      (Apple Silicon)
-#        Zertsalo-android.apk          (WebView-обёртка, debug-подпись)
+#        Zerkalo-windows-x86_64.zip   (Zerkalo.exe + README.txt)
+#        Zerkalo-macos-x86_64.dmg     (Intel Mac)
+#        Zerkalo-macos-arm64.dmg      (Apple Silicon)
+#        Zerkalo-android.apk          (WebView-обёртка, debug-подпись)
 #
 #   ПРИМЕЧАНИЕ: macOS-сборка идёт на self-hosted runner (вашем Mac) —
 #   перед запуском он должен быть подключён (см. комментарий у джобы macos).
@@ -28,7 +28,7 @@ permissions:
   contents: write
 
 env:
-  APP_NAME: Zertsalo
+  APP_NAME: Zerkalo
 
 jobs:
   # ======================== WINDOWS (exe) ========================
@@ -80,17 +80,23 @@ jobs:
           New-Item -ItemType Directory -Force dist/models | Out-Null
           "Положите сюда GGUF-модель (например, с huggingface.co)" | Out-File -Encoding utf8 "dist/models/ПОЛОЖИТЕ_МОДЕЛЬ_СЮДА.txt"
           @'
-          Zertsalo — локальный сервер для ролевых чатов с ИИ
+          Zerkalo — локальный сервер для ролевых чатов с ИИ
           =====================================================
-          1. Положите GGUF-модель в папку models\ и запустите Zertsalo.exe
-          2. В консоли появится ссылка с токеном — откройте её в браузере
+          1. Запустите Zerkalo.exe и в консоли откройте ссылку с токеном
              (токен хранится в auth.token рядом с exe)
-          3. Чтобы открыть доступ с телефона по Wi-Fi, запустите:
-               set ZERTSALO_HOST=0.0.0.0 && Zertsalo.exe
-             и отсканируйте QR-код кнопкой «Телефон» в интерфейсе
+          2. Нет модели? В интерфейсе нажмите «Модель» → «Скачать модель» —
+             рекомендуемая GGUF сама скачается в models\ (~4,9 ГБ).
+             Или просто положите свой .gguf в models\ вручную.
+          3. Телефон в той же Wi-Fi сети подключается сразу:
+             кнопка «Телефон» в интерфейсе → QR → сканер в Android-приложении.
+             Готовая ссылка для телефона также печатается в консоли.
 
           ВАЖНО: папки frontend\ и models\ должны лежать рядом с
-          Zertsalo.exe — не перемещайте exe отдельно от них.
+          Zerkalo.exe — не перемещайте exe отдельно от них.
+
+          Сервер по умолчанию доступен в локальной сети (защита — токен
+          в ссылке). Запереть только на этом ПК:
+              set ZERKALO_HOST=127.0.0.1 && Zerkalo.exe
 
           Примечание: при первом запуске Windows SmartScreen может
           предупредить — «Подробнее» → «Выполнить в любом случае».
@@ -173,7 +179,7 @@ jobs:
           <dict>
             <key>CFBundleName</key><string>$APP_NAME</string>
             <key>CFBundleDisplayName</key><string>$APP_NAME</string>
-            <key>CFBundleIdentifier</key><string>com.zertsalo.app</string>
+            <key>CFBundleIdentifier</key><string>com.zerkalo.app</string>
             <key>CFBundleVersion</key><string>$VERSION</string>
             <key>CFBundleShortVersionString</key><string>$VERSION</string>
             <key>CFBundlePackageType</key><string>APPL</string>
@@ -210,22 +216,28 @@ jobs:
           cp -R frontend dmg/frontend
           echo "Положите сюда GGUF-модель (например, с huggingface.co)" > "dmg/models/ПОЛОЖИТЕ_МОДЕЛЬ_СЮДА.txt"
           cat > dmg/README.txt <<'README'
-          Zertsalo — локальный сервер для ролевых чатов с ИИ
+          Zerkalo — локальный сервер для ролевых чатов с ИИ
           =====================================================
-          1. Создайте папку, например ~/Zertsalo, и перетащите в неё
-             Zertsalo.app, папки frontend и models из этого окна.
+          1. Создайте папку, например ~/Zerkalo, и перетащите в неё
+             Zerkalo.app, папки frontend и models из этого окна.
              ВАЖНО: держите их ВМЕСТЕ — программа ищет frontend/index.html
              и модели рядом с собой (в /Applications перетаскивать не стоит).
-          2. Положите GGUF-модель в папку models и запустите Zertsalo
-             двойным кликом — откроется Terminal со ссылкой с токеном,
-             откройте её в браузере.
-          3. Чтобы открыть доступ с телефона по Wi-Fi, запустите в Terminal:
-               cd ~/Zertsalo
-               ZERTSALO_HOST=0.0.0.0 ./Zertsalo.app/Contents/MacOS/zertsalo-server
-             и отсканируйте QR-код кнопкой «Телефон» в интерфейсе.
+          2. Запустите Zerkalo двойным кликом — откроется Terminal со ссылкой
+             с токеном, откройте её в браузере.
+             Нет модели? В интерфейсе: «Модель» → «Скачать модель» —
+             рекомендуемая GGUF сама скачается в models (~4,9 ГБ).
+             Или просто положите свой .gguf в models вручную.
+          3. Телефон в той же Wi-Fi сети подключается сразу:
+             кнопка «Телефон» в интерфейсе → QR → сканер в Android-приложении.
+             Готовая ссылка для телефона также печатается в консоли.
+
+          Сервер по умолчанию доступен в локальной сети (защита — токен
+          в ссылке). Запереть только на этом Mac:
+              cd ~/Zerkalo
+              ZERKALO_HOST=127.0.0.1 ./Zerkalo.app/Contents/MacOS/zertsalo-server
 
           Примечание: приложение не подписано. При первом запуске —
-          правый клик по Zertsalo.app → «Открыть» → «Открыть».
+          правый клик по Zerkalo.app → «Открыть» → «Открыть».
           README
           hdiutil create -volname "$APP_NAME" -srcfolder dmg -ov -format UDZO "$APP_NAME-macos-${{ matrix.arch }}.dmg"
 
@@ -254,6 +266,12 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Bundle frontend into APK
+        # Один источник интерфейса: свежий frontend/index.html зашивается в ресурсы APK
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp frontend/index.html android/app/src/main/assets/index.html
 
       - name: Build debug APK
         working-directory: android

@@ -454,7 +454,7 @@ async fn qr_code(State(st): State<SharedState>) -> Response {
     if !lan {
         return err(
             StatusCode::BAD_REQUEST,
-            "Сервер доступен только с этого компьютера. Перезапустите с ZERTSALO_HOST=0.0.0.0".into(),
+            "Сервер запущен с ZERTSALO_HOST=127.0.0.1 (режим «только этот компьютер»). Уберите переменную и перезапустите".into(),
         );
     }
     let Some(ip) = lan_ip() else {
@@ -874,7 +874,10 @@ async fn main() {
         None => println!("⚠️ GGUF model not found in models/"),
     }
 
-    let host = std::env::var("ZERTSALO_HOST").unwrap_or_else(|_| "127.0.0.1".into());
+    // По умолчанию слушаем всю локальную сеть: телефон подключается сразу,
+    // а защитой служит токен в ссылке. Чтобы запереть сервер на этом компьютере,
+    // запустите с ZERTSALO_HOST=127.0.0.1
+    let host = std::env::var("ZERTSALO_HOST").unwrap_or_else(|_| "0.0.0.0".into());
     let lan_mode = host != "127.0.0.1";
 
     let state: SharedState = Arc::new(Mutex::new(AppState {
@@ -908,21 +911,23 @@ async fn main() {
         .merge(api)
         .with_state(state.clone());
 
-    // По умолчанию — только эта машина. Для доступа из локальной сети (телефон):
-    //   ZERTSALO_HOST=0.0.0.0 ./zertsalo
+    // По умолчанию host = 0.0.0.0 (вся локальная сеть, доступ защищён токеном).
+    // ZERTSALO_HOST=127.0.0.1 — только эта машина, телефон не подключится.
     let addr = format!("{}:8080", host);
 
     let listener = tokio::net::TcpListener::bind(&addr)
         .await
         .unwrap_or_else(|e| panic!("Failed to bind {}: {}", addr, e));
 
-    let shown = if host == "127.0.0.1" { "localhost".to_string() } else { host.clone() };
-    println!("🚀 Zertsalo: http://{}:8080", shown);
+    println!("🚀 Zertsalo: http://localhost:8080");
     {
         let t = state.lock().unwrap().auth_token.clone();
-        println!("🔑 Ссылка для входа: http://{}:8080/?token={}", shown, t);
-        if host == "0.0.0.0" {
-            println!("   (на телефоне замените 0.0.0.0 на IP этого компьютера в локальной сети)");
+        println!("🔑 Ссылка для входа: http://localhost:8080/?token={}", t);
+        if lan_mode {
+            match lan_ip() {
+                Some(ip) => println!("📱 На телефоне: http://{}:8080/?token={}", ip, t),
+                None => println!("📱 IP в локальной сети не определён — QR доступен в интерфейсе"),
+            }
         }
     }
     println!("   Ctrl+C — graceful shutdown.");

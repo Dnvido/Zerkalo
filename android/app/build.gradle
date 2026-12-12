@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'com.zertsalo.app'
+    namespace 'com.zerkalo.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.zertsalo.app"
+        applicationId "com.zerkalo.app"
         minSdk 24
         targetSdk 34
         versionCode 1

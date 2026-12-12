@@ -1,4 +1,4 @@
-package com.zertsalo.app;
+package com.zerkalo.app;
 
 import android.Manifest;
 import android.app.Activity;
@@ -27,19 +27,19 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.zxing.integration.android.IntentIntegrator;
-import com.google.zxing.integration.android.IntentResult;
+import com.google.zxing.integration.android.Intents;
 
 /**
- * Zertsalo — тонкая WebView-обёртка над сервером на ПК.
+ * Zerkalo — тонкая WebView-обёртка над сервером на ПК.
  * Сервер и модель работают на компьютере, приложение только
  * подключается к нему по ссылке с токеном (ввод или QR).
  */
 public class MainActivity extends Activity {
-    private static final String PREFS = "zertsalo";
+    private static final String PREFS = "zerkalo";
     private static final String KEY_URL = "server_url";
     private static final int REQ_CAMERA = 42;
     private static final int REQ_FILE = 43;
+    private static final int REQ_SCAN = 44;
 
     private static final int BG = Color.rgb(0x12, 0x30, 0x9e);
     private static final int MUTED = Color.rgb(0xa8, 0xb8, 0xdd);
@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private SharedPreferences prefs;
     private ValueCallback<Uri[]> fileCallback;
+    private String appHtml; // встроенный интерфейс из assets — живёт ВНУТРИ приложения
 
     private int dp(int v) {
         return (int) TypedValue.applyDimension(
@@ -97,8 +98,30 @@ public class MainActivity extends Activity {
         if (saved == null) {
             showSetupScreen();
         } else {
-            web.loadUrl(saved);
+            loadApp(saved);
         }
+    }
+
+    /**
+     * Интерфейс читается из ресурсов APK (никакого Chrome и браузера),
+     * а baseURL = адрес сервера: относительные /api/... уходят на ПК,
+     * ?token= из ссылки подхватывается самим интерфейсом.
+     */
+    private void loadApp(String url) {
+        if (appHtml == null) appHtml = readAsset("index.html");
+        web.loadDataWithBaseURL(url, appHtml, "text/html", "UTF-8", null);
+    }
+
+    private String readAsset(String name) {
+        StringBuilder sb = new StringBuilder();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(
+                new java.io.InputStreamReader(getAssets().open(name), java.nio.charset.StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+        } catch (Exception e) {
+            return "<h1>index.html missing in assets</h1>";
+        }
+        return sb.toString();
     }
 
     // ---------- экран первого подключения ----------
@@ -119,7 +142,7 @@ public class MainActivity extends Activity {
         box.addView(icon, ip);
 
         TextView title = new TextView(this);
-        title.setText("Zertsalo");
+        title.setText("Zerkalo");
         title.setTextColor(Color.WHITE);
         title.setTextSize(26);
         title.setGravity(Gravity.CENTER);
@@ -178,7 +201,7 @@ public class MainActivity extends Activity {
         prefs.edit().putString(KEY_URL, url).apply();
         View setup = root.findViewWithTag("setup");
         if (setup != null) root.removeView(setup);
-        web.loadUrl(url);
+        loadApp(url);
     }
 
     private void startQr() {
@@ -186,12 +209,11 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
             return;
         }
-        new IntentIntegrator(this)
-                .setDesiredBarcodeFormats(IntentIntegrator.QR_CODE)
-                .setPrompt("Наведите на QR из Zertsalo")
-                .setBeepEnabled(false)
-                .setOrientationLocked(false)
-                .initiateScan();
+        // Свой экран сканера — без внешних интентов и вылетов
+        Intent intent = new Intent(this, ScannerActivity.class);
+        intent.putExtra(Intents.Scan.PROMPT_MESSAGE, "Наведите на QR из Zerkalo");
+        intent.putExtra(Intents.Scan.BEEP_ENABLED, false);
+        startActivityForResult(intent, REQ_SCAN);
     }
 
     private void showServerDialog() {
@@ -241,12 +263,13 @@ public class MainActivity extends Activity {
             }
             return;
         }
-        IntentResult r = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
-        if (r != null) {
-            if (r.getContents() != null) {
-                String url = r.getContents().trim();
+        if (requestCode == REQ_SCAN) {
+            String url = (resultCode == RESULT_OK && data != null)
+                    ? data.getStringExtra(Intents.Scan.RESULT) : null;
+            if (url != null) {
+                url = url.trim();
                 if (url.startsWith("http")) connect(url);
-                else toast("Это не ссылка Zertsalo");
+                else toast("Это не ссылка Zerkalo");
             }
             return;
         }
