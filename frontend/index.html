@@ -1180,7 +1180,17 @@
     });
 
     // ===== Init =====
-    setTheme(localStorage.getItem('zerkalo_theme') || 'light');
+    // тема: выбор пользователя из localStorage, иначе — системная
+    (function initTheme() {
+        const saved = localStorage.getItem('zerkalo_theme');
+        const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        setTheme(saved || (sysDark && sysDark.matches ? 'dark' : 'light'));
+        if (sysDark && sysDark.addEventListener) {
+            sysDark.addEventListener('change', e => {
+                if (!localStorage.getItem('zerkalo_theme')) setTheme(e.matches ? 'dark' : 'light');
+            });
+        }
+    })();
     applyBg();
     chkM();
     refC();
