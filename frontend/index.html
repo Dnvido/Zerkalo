@@ -1,581 +1,582 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zerkalo</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230147ff'/%3E%3Cellipse%20cx='32'%20cy='32'%20rx='21'%20ry='27'%20fill='none'%20stroke='%23fff'%20stroke-width='3.2'/%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M32%2016c-7.6%200-12.5%205.6-12.5%2014.5S24.9%2047%2032%2047s12.5-7.6%2012.5-16.5S39.6%2016%2032%2016Z%20M24.4%2029a2.4%203.6%200%201%200%204.8%200%202.4%203.6%200%201%200-4.8%200Z%20M34.8%2029a2.4%203.6%200%201%200%204.8%200%202.4%203.6%200%201%200-4.8%200Z%20M25%2038c2.2%202.8%204.5%204.2%207%204.2s4.8-1.4%207-4.2c-2.2%201.3-4.5%202-7%202s-4.8-.7-7-2Z'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --accent: #007AFF;
-      --accent-2: #2B95FF;
-      --red: #FF3B30;
-      --text: #111113;
-      --text-2: #8E8E93;
-      --bg: #FFFFFF;
-      --surface: rgba(255, 255, 255, 0.72);
-      --surface-strong: rgba(255, 255, 255, 0.88);
-      --glint: rgba(255, 255, 255, 0.9);
-      --hairline: rgba(0, 0, 0, 0.08);
-      --bubble-in: rgba(255, 255, 255, 0.62);
-      --bubble-in-text: #111113;
-      --bubble-out: linear-gradient(180deg, rgba(43,149,255,0.85) 0%, rgba(0,122,255,0.85) 100%);
-      --chat-bg: #E7EEF7;
-      --chat-bg-image:
-        radial-gradient(at 15% 20%, rgba(196, 224, 255, 0.75) 0px, transparent 55%),
-        radial-gradient(at 85% 35%, rgba(216, 232, 255, 0.7) 0px, transparent 50%),
-        radial-gradient(at 45% 85%, rgba(186, 218, 250, 0.65) 0px, transparent 60%);
-      --chip: rgba(255, 255, 255, 0.55);
-      --chip-text: #3A4A5E;
-      --modal-bg: rgba(255, 255, 255, 0.92);
-      --field-bg: rgba(0, 0, 0, 0.045);
-      --bar-height: 64px;
-      --lens-overhang: 5px;
-      --content: 780px;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Zerkalo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230147ff'/%3E%3Cellipse%20cx='32'%20cy='32'%20rx='21'%20ry='27'%20fill='none'%20stroke='%23fff'%20stroke-width='3.2'/%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M32%2016c-7.6%200-12.5%205.6-12.5%2014.5S24.9%2047%2032%2047s12.5-7.6%2012.5-16.5S39.6%2016%2032%2016Z%20M24.4%2029a2.4%203.6%200%201%200%204.8%200%202.4%203.6%200%201%200-4.8%200Z%20M34.8%2029a2.4%203.6%200%201%200%204.8%200%202.4%203.6%200%201%200-4.8%200Z%20M25%2038c2.2%202.8%204.5%204.2%207%204.2s4.8-1.4%207-4.2c-2.2%201.3-4.5%202-7%202s-4.8-.7-7-2Z'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --accent: #007AFF;
+            --accent-2: #2B95FF;
+            --red: #FF3B30;
+            --text: #111113;
+            --text-2: #8E8E93;
+            --bg: #FFFFFF;
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-strong: rgba(255, 255, 255, 0.88);
+            --glint: rgba(255, 255, 255, 0.9);
+            --hairline: rgba(0, 0, 0, 0.08);
+            --bubble-in: rgba(255, 255, 255, 0.62);
+            --bubble-in-text: #111113;
+            --bubble-out: linear-gradient(180deg, rgba(43,149,255,0.85) 0%, rgba(0,122,255,0.85) 100%);
+            --chat-bg: #E7EEF7;
+            --chat-bg-image:
+                    radial-gradient(at 15% 20%, rgba(196, 224, 255, 0.75) 0px, transparent 55%),
+                    radial-gradient(at 85% 35%, rgba(216, 232, 255, 0.7) 0px, transparent 50%),
+                    radial-gradient(at 45% 85%, rgba(186, 218, 250, 0.65) 0px, transparent 60%);
+            --chip: rgba(255, 255, 255, 0.55);
+            --chip-text: #3A4A5E;
+            --modal-bg: rgba(255, 255, 255, 0.92);
+            --field-bg: rgba(0, 0, 0, 0.045);
+            --bar-height: 64px;
+            --lens-overhang: 5px;
+            --content: 780px;
+        }
 
-    html[data-theme="dark"] {
-      --text: #ECECF1;
-      --text-2: #9A9AA5;
-      --bg: #0F1115;
-      --surface: rgba(24, 26, 34, 0.66);
-      --surface-strong: rgba(24, 26, 34, 0.85);
-      --glint: rgba(255, 255, 255, 0.22);
-      --hairline: rgba(255, 255, 255, 0.09);
-      --bubble-in: rgba(28, 30, 42, 0.60);
-      --bubble-in-text: #ECECF1;
-      --chat-bg: #0C1220;
-      --chat-bg-image:
-        radial-gradient(at 15% 20%, rgba(38, 64, 110, 0.55) 0px, transparent 55%),
-        radial-gradient(at 85% 35%, rgba(30, 52, 96, 0.50) 0px, transparent 50%),
-        radial-gradient(at 45% 85%, rgba(24, 44, 84, 0.45) 0px, transparent 60%);
-      --chip: rgba(20, 24, 36, 0.55);
-      --chip-text: #A9B8D6;
-      --modal-bg: rgba(22, 24, 32, 0.94);
-      --field-bg: rgba(255, 255, 255, 0.07);
-    }
+        html[data-theme="dark"] {
+            --text: #ECECF1;
+            --text-2: #9A9AA5;
+            --bg: #0F1115;
+            --surface: rgba(24, 26, 34, 0.66);
+            --surface-strong: rgba(24, 26, 34, 0.85);
+            --glint: rgba(255, 255, 255, 0.22);
+            --hairline: rgba(255, 255, 255, 0.09);
+            --bubble-in: rgba(28, 30, 42, 0.60);
+            --bubble-in-text: #ECECF1;
+            --chat-bg: #0C1220;
+            --chat-bg-image:
+                    radial-gradient(at 15% 20%, rgba(38, 64, 110, 0.55) 0px, transparent 55%),
+                    radial-gradient(at 85% 35%, rgba(30, 52, 96, 0.50) 0px, transparent 50%),
+                    radial-gradient(at 45% 85%, rgba(24, 44, 84, 0.45) 0px, transparent 60%);
+            --chip: rgba(20, 24, 36, 0.55);
+            --chip-text: #A9B8D6;
+            --modal-bg: rgba(22, 24, 32, 0.94);
+            --field-bg: rgba(255, 255, 255, 0.07);
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      height: 100dvh;
-    }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            height: 100dvh;
+        }
 
-    button { font-family: inherit; }
-    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        button { font-family: inherit; }
+        button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* ===== Liquid Glass ===== */
-    .liquid-surface {
-      background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
-      backdrop-filter: blur(18px) saturate(190%);
-      -webkit-backdrop-filter: blur(18px) saturate(190%);
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.09),
-        0 2px 6px rgba(0, 0, 0, 0.04),
-        inset 0 1.5px 1px var(--glint);
-    }
-    .liquid-glint { position: relative; }
-    .liquid-glint::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.2px;
-      background: linear-gradient(135deg,
-        var(--glint) 0%, rgba(255,255,255,0.12) 40%,
-        rgba(255,255,255,0.04) 65%, var(--glint) 100%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 5;
-    }
+        /* ===== Liquid Glass ===== */
+        .liquid-surface {
+            background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
+            backdrop-filter: blur(18px) saturate(190%);
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            box-shadow:
+                    0 10px 30px rgba(0, 0, 0, 0.09),
+                    0 2px 6px rgba(0, 0, 0, 0.04),
+                    inset 0 1.5px 1px var(--glint);
+        }
+        .liquid-glint { position: relative; }
+        .liquid-glint::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.2px;
+            background: linear-gradient(135deg,
+            var(--glint) 0%, rgba(255,255,255,0.12) 40%,
+            rgba(255,255,255,0.04) 65%, var(--glint) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 5;
+        }
 
-    /* ===== Screens ===== */
-    .screen {
-      position: fixed;
-      inset: 0;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-      will-change: transform;
-      background: var(--bg);
-    }
-    .screen-list.hidden { transform: translate3d(-28%, 0, 0); opacity: 0.6; pointer-events: none; }
+        /* ===== Screens ===== */
+        .screen {
+            position: fixed;
+            inset: 0;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            will-change: transform;
+            background: var(--bg);
+        }
+        .screen-list.hidden { transform: translate3d(-28%, 0, 0); opacity: 0.6; pointer-events: none; }
 
-    .header-list {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 0.5px solid var(--hairline);
-    }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .brand svg { width: 28px; height: 28px; }
-    .header-list h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+        .header-list {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 0.5px solid var(--hairline);
+        }
+        .brand { display: flex; align-items: center; gap: 9px; }
+        .brand svg { width: 28px; height: 28px; }
+        .header-list h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
 
-    .status-pill {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 600;
-      color: #248A3D;
-      background: rgba(52, 199, 89, 0.14);
-      padding: 5px 10px; border-radius: 999px;
-      border: none; cursor: pointer; white-space: nowrap;
-    }
-    .status-pill.off { color: var(--text-2); background: var(--field-bg); }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #34C759; }
-    .status-pill.off .status-dot { background: var(--text-2); }
+        .status-pill {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 600;
+            color: #248A3D;
+            background: rgba(52, 199, 89, 0.14);
+            padding: 5px 10px; border-radius: 999px;
+            border: none; cursor: pointer; white-space: nowrap;
+        }
+        .status-pill.off { color: var(--text-2); background: var(--field-bg); }
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #34C759; }
+        .status-pill.off .status-dot { background: var(--text-2); }
 
-    .chat-list {
-      height: calc(100dvh - 54px);
-      overflow-y: auto;
-      padding-bottom: 110px;
-      max-width: var(--content);
-      margin: 0 auto;
-    }
-    .chat-item {
-      display: flex; align-items: center;
-      padding: 11px 16px; gap: 12px;
-      position: relative; cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .chat-item:active, .chat-item:hover { background: var(--field-bg); }
-    .chat-item::after {
-      content: ""; position: absolute; bottom: 0; left: 78px; right: 0;
-      height: 0.5px; background: var(--hairline);
-    }
-    .avatar {
-      width: 50px; height: 50px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 19px; color: #fff; flex-shrink: 0;
-      background: linear-gradient(135deg, #34AADC, #007AFF);
-      background-size: cover; background-position: center;
-    }
-    .chat-info { flex: 1; min-width: 0; }
-    .chat-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 8px; }
-    .chat-name { font-size: 16px; font-weight: 600; }
-    .chat-sub {
-      font-size: 14px; color: var(--text-2);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .empty-state { text-align: center; margin-top: 22vh; color: var(--text-2); padding: 0 30px; }
-    .empty-state svg { width: 84px; height: 84px; margin-bottom: 14px; opacity: 0.9; color: var(--text); }
-    .empty-state .big { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+        .chat-list {
+            height: calc(100dvh - 54px);
+            overflow-y: auto;
+            padding-bottom: 110px;
+            max-width: var(--content);
+            margin: 0 auto;
+        }
+        .chat-item {
+            display: flex; align-items: center;
+            padding: 11px 16px; gap: 12px;
+            position: relative; cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .chat-item:active, .chat-item:hover { background: var(--field-bg); }
+        .chat-item::after {
+            content: ""; position: absolute; bottom: 0; left: 78px; right: 0;
+            height: 0.5px; background: var(--hairline);
+        }
+        .avatar {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 19px; color: #fff; flex-shrink: 0;
+            background: linear-gradient(135deg, #34AADC, #007AFF);
+            background-size: cover; background-position: center;
+        }
+        .chat-info { flex: 1; min-width: 0; }
+        .chat-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 8px; }
+        .chat-name { font-size: 16px; font-weight: 600; }
+        .chat-sub {
+            font-size: 14px; color: var(--text-2);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .empty-state { text-align: center; margin-top: 22vh; color: var(--text-2); padding: 0 30px; }
+        .empty-state svg { width: 84px; height: 84px; margin-bottom: 14px; opacity: 0.9; color: var(--text); }
+        .empty-state .big { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
 
-    /* ===== Bottom nav ===== */
-    .nav-wrapper {
-      position: fixed; bottom: 18px; left: 16px; right: 16px;
-      max-width: 440px; margin: 0 auto; height: var(--bar-height); z-index: 30;
-    }
-    .glass-bar {
-      width: 100%; height: 100%; border-radius: 999px;
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      align-items: center; padding: 0 6px;
-    }
-    .active-lens {
-      position: absolute; top: calc(var(--lens-overhang) * -1); left: 6px;
-      width: calc((100% - 12px) / 3);
-      height: calc(100% + (var(--lens-overhang) * 2));
-      border-radius: 999px; pointer-events: none; z-index: 1;
-      background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
-      box-shadow: inset 0 2px 1.5px var(--glint), 0 6px 18px rgba(0, 0, 0, 0.11);
-      transition: transform 0.36s cubic-bezier(0.32, 1.28, 0.52, 1);
-    }
-    .nav-btn {
-      position: relative; z-index: 2; height: 100%;
-      border: none; background: transparent;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; cursor: pointer; color: var(--text);
-    }
-    .nav-btn.active { color: var(--accent); }
-    .nav-btn svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-label { font-size: 11px; font-weight: 600; }
+        /* ===== Bottom nav ===== */
+        .nav-wrapper {
+            position: fixed; bottom: 18px; left: 16px; right: 16px;
+            max-width: 440px; margin: 0 auto; height: var(--bar-height); z-index: 30;
+        }
+        .glass-bar {
+            width: 100%; height: 100%; border-radius: 999px;
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            align-items: center; padding: 0 6px;
+        }
+        .active-lens {
+            position: absolute; top: calc(var(--lens-overhang) * -1); left: 6px;
+            width: calc((100% - 12px) / 3);
+            height: calc(100% + (var(--lens-overhang) * 2));
+            border-radius: 999px; pointer-events: none; z-index: 1;
+            background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
+            box-shadow: inset 0 2px 1.5px var(--glint), 0 6px 18px rgba(0, 0, 0, 0.11);
+            transition: transform 0.36s cubic-bezier(0.32, 1.28, 0.52, 1);
+        }
+        .nav-btn {
+            position: relative; z-index: 2; height: 100%;
+            border: none; background: transparent;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 3px; cursor: pointer; color: var(--text);
+        }
+        .nav-btn.active { color: var(--accent); }
+        .nav-btn svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .nav-label { font-size: 11px; font-weight: 600; }
 
-    /* ===== Chat screen ===== */
-    .screen-chat {
-      transform: translate3d(100%, 0, 0);
-      z-index: 50; display: flex; flex-direction: column;
-      background-color: var(--chat-bg);
-      background-image: var(--chat-bg-image);
-      background-size: cover; background-position: center;
-    }
-    .screen-chat.open { transform: translate3d(0, 0, 0); }
+        /* ===== Chat screen ===== */
+        .screen-chat {
+            transform: translate3d(100%, 0, 0);
+            z-index: 50; display: flex; flex-direction: column;
+            background-color: var(--chat-bg);
+            background-image: var(--chat-bg-image);
+            background-size: cover; background-position: center;
+        }
+        .screen-chat.open { transform: translate3d(0, 0, 0); }
 
-    .chat-header {
-      position: fixed; top: 10px;
-      left: max(12px, calc(50% - var(--content) / 2));
-      right: max(12px, calc(50% - var(--content) / 2));
-      z-index: 60; height: 54px; border-radius: 999px;
-      display: flex; align-items: center; gap: 4px;
-      padding: 0 8px;
-    }
-    .back-btn {
-      display: flex; align-items: center; gap: 2px;
-      border: none; background: transparent; color: var(--accent);
-      font-size: 16px; font-weight: 500; padding: 6px 8px; cursor: pointer;
-    }
-    .back-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-    .back-btn .back-text { display: none; }
-    @media (min-width: 700px) { .back-btn .back-text { display: inline; } }
-    .chat-header-center { text-align: center; flex: 1; min-width: 0; }
-    .chat-header-title {
-      font-size: 15px; font-weight: 700; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .chat-header-sub { font-size: 11.5px; color: var(--accent); font-weight: 500; }
-    .header-avatar {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, #34AADC, #007AFF);
-      background-size: cover; background-position: center;
-      color: #fff; font-weight: 700; font-size: 15px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: none; background: transparent; color: var(--text-2);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0;
-    }
-    .icon-btn:hover { background: var(--field-bg); color: var(--text); }
-    .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .chat-header {
+            position: fixed; top: 10px;
+            left: max(12px, calc(50% - var(--content) / 2));
+            right: max(12px, calc(50% - var(--content) / 2));
+            z-index: 60; height: 54px; border-radius: 999px;
+            display: flex; align-items: center; gap: 4px;
+            padding: 0 8px;
+        }
+        .back-btn {
+            display: flex; align-items: center; gap: 2px;
+            border: none; background: transparent; color: var(--accent);
+            font-size: 16px; font-weight: 500; padding: 6px 8px; cursor: pointer;
+        }
+        .back-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+        .back-btn .back-text { display: none; }
+        @media (min-width: 700px) { .back-btn .back-text { display: inline; } }
+        .chat-header-center { text-align: center; flex: 1; min-width: 0; }
+        .chat-header-title {
+            font-size: 15px; font-weight: 700; color: var(--text);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .chat-header-sub { font-size: 11.5px; color: var(--accent); font-weight: 500; }
+        .header-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: linear-gradient(135deg, #34AADC, #007AFF);
+            background-size: cover; background-position: center;
+            color: #fff; font-weight: 700; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .icon-btn {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: none; background: transparent; color: var(--text-2);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; flex-shrink: 0;
+        }
+        .icon-btn:hover { background: var(--field-bg); color: var(--text); }
+        .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .menu-wrap { position: relative; }
-    .menu {
-      position: absolute; top: 44px; right: 0; min-width: 200px;
-      border-radius: 16px; padding: 6px; z-index: 70;
-      display: none;
-    }
-    .menu.open { display: block; }
-    .menu button {
-      display: flex; align-items: center; gap: 10px; width: 100%;
-      border: none; background: transparent; color: var(--text);
-      padding: 10px 12px; font-size: 14px; border-radius: 10px; cursor: pointer;
-      text-align: left;
-    }
-    .menu button:hover { background: var(--field-bg); }
-    .menu button.danger { color: var(--red); }
-    .menu button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .menu-wrap { position: relative; }
+        .menu {
+            position: absolute; top: 44px; right: 0; min-width: 200px;
+            border-radius: 16px; padding: 6px; z-index: 70;
+            display: none;
+        }
+        .menu.open { display: block; }
+        .menu button {
+            display: flex; align-items: center; gap: 10px; width: 100%;
+            border: none; background: transparent; color: var(--text);
+            padding: 10px 12px; font-size: 14px; border-radius: 10px; cursor: pointer;
+            text-align: left;
+        }
+        .menu button:hover { background: var(--field-bg); }
+        .menu button.danger { color: var(--red); }
+        .menu button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ===== Messages ===== */
-    .messages-area {
-      flex: 1; overflow-y: auto;
-      padding: 76px max(12px, calc(50% - var(--content) / 2)) 92px;
-      display: flex; flex-direction: column; gap: 8px;
-      scroll-behavior: smooth;
-    }
-    .msg-row { display: flex; max-width: 84%; animation: msgPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); flex-direction: column; }
-    @keyframes msgPop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .msg-row.in { align-self: flex-start; }
-    .msg-row.out { align-self: flex-end; }
+        /* ===== Messages ===== */
+        .messages-area {
+            flex: 1; overflow-y: auto;
+            padding: 76px max(12px, calc(50% - var(--content) / 2)) 92px;
+            display: flex; flex-direction: column; gap: 8px;
+            scroll-behavior: smooth;
+        }
+        .msg-row { display: flex; max-width: 84%; animation: msgPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); flex-direction: column; }
+        @keyframes msgPop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .msg-row.in { align-self: flex-start; }
+        .msg-row.out { align-self: flex-end; }
 
-    .bubble {
-      position: relative; padding: 9px 13px 8px;
-      font-size: 15.5px; line-height: 1.38; word-wrap: break-word;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-      backdrop-filter: blur(10px) saturate(160%);
-      -webkit-backdrop-filter: blur(10px) saturate(160%);
-    }
-    .msg-row.in .bubble { background: var(--bubble-in); color: var(--bubble-in-text); border-radius: 18px 18px 18px 5px; }
-    .msg-row.out .bubble {
-      background: var(--bubble-out); color: #FFFFFF;
-      border-radius: 18px 18px 5px 18px;
-      box-shadow: 0 3px 10px rgba(0, 122, 255, 0.22);
-    }
-    .bubble .action { font-style: italic; opacity: 0.85; }
-    .msg-meta {
-      display: inline-flex; align-items: center; gap: 4px;
-      float: right; margin: 5px 0 -2px 10px;
-      font-size: 11px; opacity: 0.65;
-    }
-    .msg-row.out .msg-meta { color: rgba(255, 255, 255, 0.88); opacity: 1; }
+        .bubble {
+            position: relative; padding: 9px 13px 8px;
+            font-size: 15.5px; line-height: 1.38; word-wrap: break-word;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(10px) saturate(160%);
+            -webkit-backdrop-filter: blur(10px) saturate(160%);
+        }
+        .msg-row.in .bubble { background: var(--bubble-in); color: var(--bubble-in-text); border-radius: 18px 18px 18px 5px; }
+        .msg-row.out .bubble {
+            background: var(--bubble-out); color: #FFFFFF;
+            border-radius: 18px 18px 5px 18px;
+            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.22);
+        }
+        .bubble .action { font-style: italic; opacity: 0.85; }
+        .msg-meta {
+            display: inline-flex; align-items: center; gap: 4px;
+            float: right; margin: 5px 0 -2px 10px;
+            font-size: 11px; opacity: 0.65;
+        }
+        .msg-row.out .msg-meta { color: rgba(255, 255, 255, 0.88); opacity: 1; }
 
-    .msg-actions {
-      display: none; gap: 4px; margin-top: 3px; padding: 0 4px;
-    }
-    .msg-row.out .msg-actions { align-self: flex-end; }
-    .msg-row:hover .msg-actions, .msg-row.tapped .msg-actions { display: flex; }
-    .msg-action {
-      border: none; cursor: pointer; font-size: 11px; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px;
-      background: var(--chip); color: var(--chip-text);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .msg-action:hover { color: var(--accent); }
+        .msg-actions {
+            display: none; gap: 4px; margin-top: 3px; padding: 0 4px;
+        }
+        .msg-row.out .msg-actions { align-self: flex-end; }
+        .msg-row:hover .msg-actions, .msg-row.tapped .msg-actions { display: flex; }
+        .msg-action {
+            border: none; cursor: pointer; font-size: 11px; font-weight: 600;
+            padding: 3px 9px; border-radius: 999px;
+            background: var(--chip); color: var(--chip-text);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        .msg-action:hover { color: var(--accent); }
 
-    .sys-chip {
-      align-self: center; font-size: 12px; font-weight: 600;
-      color: var(--chip-text); background: var(--chip);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      padding: 4px 12px; border-radius: 999px; margin: 6px 0;
-      max-width: 90%; text-align: center;
-    }
+        .sys-chip {
+            align-self: center; font-size: 12px; font-weight: 600;
+            color: var(--chip-text); background: var(--chip);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 4px 12px; border-radius: 999px; margin: 6px 0;
+            max-width: 90%; text-align: center;
+        }
 
-    /* ===== Input bar ===== */
-    .input-bar-wrap {
-      position: fixed; bottom: 12px;
-      left: max(12px, calc(50% - var(--content) / 2));
-      right: max(12px, calc(50% - var(--content) / 2));
-      z-index: 60; display: flex; align-items: flex-end; gap: 8px;
-    }
-    .input-pill {
-      flex: 1; min-height: 46px; border-radius: 24px;
-      display: flex; align-items: center; padding: 4px 14px; gap: 8px;
-    }
-    .chat-input {
-      flex: 1; border: none; background: transparent;
-      font-size: 16px; color: var(--text); outline: none; padding: 6px 0;
-      font-family: inherit;
-    }
-    .chat-input::placeholder { color: var(--text-2); }
-    .send-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: none;
-      background: linear-gradient(180deg, #2B95FF 0%, #007AFF 100%);
-      color: #FFFFFF; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
-      transition: transform 0.15s ease, opacity 0.2s;
-    }
-    .send-btn:active { transform: scale(0.9); }
-    .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .send-btn svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
+        /* ===== Input bar ===== */
+        .input-bar-wrap {
+            position: fixed; bottom: 12px;
+            left: max(12px, calc(50% - var(--content) / 2));
+            right: max(12px, calc(50% - var(--content) / 2));
+            z-index: 60; display: flex; align-items: flex-end; gap: 8px;
+        }
+        .input-pill {
+            flex: 1; min-height: 46px; border-radius: 24px;
+            display: flex; align-items: center; padding: 4px 14px; gap: 8px;
+        }
+        .chat-input {
+            flex: 1; border: none; background: transparent;
+            font-size: 16px; color: var(--text); outline: none; padding: 6px 0;
+            font-family: inherit;
+        }
+        .chat-input::placeholder { color: var(--text-2); }
+        .send-btn {
+            width: 44px; height: 44px; border-radius: 50%; border: none;
+            background: linear-gradient(180deg, #2B95FF 0%, #007AFF 100%);
+            color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
+            transition: transform 0.15s ease, opacity 0.2s;
+        }
+        .send-btn:active { transform: scale(0.9); }
+        .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .send-btn svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
 
-    /* ===== Modals ===== */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.hidden { display: none; }
-    .modal {
-      width: 100%; max-width: 400px; max-height: 88dvh; overflow-y: auto;
-      border-radius: 24px; padding: 22px;
-      background: var(--modal-bg);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3), inset 0 1.5px 1px var(--glint);
-    }
-    .modal h2 { font-size: 19px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.3px; }
-    .modal h3 {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 1.2px; color: var(--accent); margin: 18px 0 8px;
-    }
-    .modal input[type="text"], .modal textarea {
-      width: 100%; border: none; border-radius: 14px;
-      background: var(--field-bg); color: var(--text);
-      padding: 11px 14px; font-size: 15px; font-family: inherit;
-      outline: none; margin-bottom: 8px; resize: none;
-    }
-    .modal input:focus, .modal textarea:focus { box-shadow: 0 0 0 2px var(--accent); }
-    .modal-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-    .btn {
-      position: relative; overflow: hidden;
-      border: none; border-radius: 999px; cursor: pointer;
-      padding: 9px 18px; font-size: 14px; font-weight: 600;
-      background: var(--field-bg); color: var(--text);
-    }
-    .btn:hover { filter: brightness(1.06); }
-    .btn.accent { background: linear-gradient(180deg, #2B95FF, #007AFF); color: #fff; }
-    .btn.danger { color: var(--red); }
-    .btn.block { width: 100%; }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    #delCharBtn.hidden { display: none; }
+        /* ===== Modals ===== */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.hidden { display: none; }
+        .modal {
+            width: 100%; max-width: 400px; max-height: 88dvh; overflow-y: auto;
+            border-radius: 24px; padding: 22px;
+            background: var(--modal-bg);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3), inset 0 1.5px 1px var(--glint);
+        }
+        .modal h2 { font-size: 19px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.3px; }
+        .modal h3 {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.2px; color: var(--accent); margin: 18px 0 8px;
+        }
+        .modal input[type="text"], .modal textarea {
+            width: 100%; border: none; border-radius: 14px;
+            background: var(--field-bg); color: var(--text);
+            padding: 11px 14px; font-size: 15px; font-family: inherit;
+            outline: none; margin-bottom: 8px; resize: none;
+        }
+        .modal input:focus, .modal textarea:focus { box-shadow: 0 0 0 2px var(--accent); }
+        .modal-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+        .btn {
+            position: relative; overflow: hidden;
+            border: none; border-radius: 999px; cursor: pointer;
+            padding: 9px 18px; font-size: 14px; font-weight: 600;
+            background: var(--field-bg); color: var(--text);
+        }
+        .btn:hover { filter: brightness(1.06); }
+        .btn.accent { background: linear-gradient(180deg, #2B95FF, #007AFF); color: #fff; }
+        .btn.danger { color: var(--red); }
+        .btn.block { width: 100%; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        #delCharBtn.hidden { display: none; }
 
-    .seg { display: flex; background: var(--field-bg); border-radius: 999px; padding: 3px; gap: 3px; }
-    .seg button {
-      flex: 1; border: none; background: transparent; color: var(--text-2);
-      padding: 7px 0; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .seg button.active { background: var(--surface-strong); color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .seg { display: flex; background: var(--field-bg); border-radius: 999px; padding: 3px; gap: 3px; }
+        .seg button {
+            flex: 1; border: none; background: transparent; color: var(--text-2);
+            padding: 7px 0; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .seg button.active { background: var(--surface-strong); color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
 
-    .av-prev {
-      width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 12px;
-      background: var(--field-bg); background-size: cover; background-position: center;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-2); font-size: 26px; cursor: pointer;
-      border: 1.5px dashed var(--text-2);
-    }
-    .av-prev.set { border: none; }
+        .av-prev {
+            width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 12px;
+            background: var(--field-bg); background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-2); font-size: 26px; cursor: pointer;
+            border: 1.5px dashed var(--text-2);
+        }
+        .av-prev.set { border: none; }
 
-    .hint { font-size: 12.5px; color: var(--text-2); line-height: 1.45; margin-bottom: 8px; }
-    .progress-track { height: 8px; border-radius: 99px; background: var(--field-bg); overflow: hidden; margin: 8px 0; }
-    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2B95FF, #007AFF); transition: width .4s; }
+        .hint { font-size: 12.5px; color: var(--text-2); line-height: 1.45; margin-bottom: 8px; }
+        .progress-track { height: 8px; border-radius: 99px; background: var(--field-bg); overflow: hidden; margin: 8px 0; }
+        .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2B95FF, #007AFF); transition: width .4s; }
 
-    .qr-box {
-      background: #fff; border-radius: 18px; padding: 12px;
-      display: flex; justify-content: center; margin-bottom: 10px;
-    }
-    .qr-box svg { max-width: 100%; height: auto; }
-    .qr-link { font-size: 11px; color: var(--text-2); word-break: break-all; text-align: center; }
-  </style>
+        .qr-box {
+            background: #fff; border-radius: 18px; padding: 12px;
+            display: flex; justify-content: center; margin-bottom: 10px;
+        }
+        .qr-box svg { max-width: 100%; height: auto; }
+        .qr-link { font-size: 11px; color: var(--text-2); word-break: break-all; text-align: center; }
+    </style>
+    <base target="_blank">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="zicon" viewBox="0 0 64 64">
-      <!-- Зеркало-овал + театральная маска; цвет наследуется от темы -->
-      <ellipse cx="32" cy="32" rx="21" ry="27" fill="none" stroke="currentColor" stroke-width="3.2"/>
-      <path fill="currentColor" fill-rule="evenodd" d="M32 16c-7.6 0-12.5 5.6-12.5 14.5S24.9 47 32 47s12.5-7.6 12.5-16.5S39.6 16 32 16Z M24.4 29a2.4 3.6 0 1 0 4.8 0 2.4 3.6 0 1 0-4.8 0Z M34.8 29a2.4 3.6 0 1 0 4.8 0 2.4 3.6 0 1 0-4.8 0Z M25 38c2.2 2.8 4.5 4.2 7 4.2s4.8-1.4 7-4.2c-2.2 1.3-4.5 2-7 2s-4.8-.7-7-2Z"/>
-    </symbol>
-  </defs>
+    <defs>
+        <symbol id="zicon" viewBox="0 0 64 64">
+            <!-- Зеркало-овал + театральная маска; цвет наследуется от темы -->
+            <ellipse cx="32" cy="32" rx="21" ry="27" fill="none" stroke="currentColor" stroke-width="3.2"/>
+            <path fill="currentColor" fill-rule="evenodd" d="M32 16c-7.6 0-12.5 5.6-12.5 14.5S24.9 47 32 47s12.5-7.6 12.5-16.5S39.6 16 32 16Z M24.4 29a2.4 3.6 0 1 0 4.8 0 2.4 3.6 0 1 0-4.8 0Z M34.8 29a2.4 3.6 0 1 0 4.8 0 2.4 3.6 0 1 0-4.8 0Z M25 38c2.2 2.8 4.5 4.2 7 4.2s4.8-1.4 7-4.2c-2.2 1.3-4.5 2-7 2s-4.8-.7-7-2Z"/>
+        </symbol>
+    </defs>
 </svg>
 
 <!-- ===== SCREEN 1: CHAT LIST ===== -->
 <section class="screen screen-list" id="screenList">
-  <header class="header-list">
-    <div class="brand">
-      <svg><use href="#zicon"/></svg>
-      <h1>Chats</h1>
-    </div>
-    <button class="status-pill off" id="modelPill" onclick="openSettings('model')" title="Model settings">
-      <span class="status-dot"></span><span id="modelPillText">No model</span>
-    </button>
-  </header>
+    <header class="header-list">
+        <div class="brand">
+            <svg><use href="#zicon"/></svg>
+            <h1>Chats</h1>
+        </div>
+        <button class="status-pill off" id="modelPill" onclick="openSettings('model')" title="Model settings">
+            <span class="status-dot"></span><span id="modelPillText">No model</span>
+        </button>
+    </header>
 
-  <div class="chat-list" id="chatList"></div>
+    <div class="chat-list" id="chatList"></div>
 
-  <nav class="nav-wrapper">
-    <div class="glass-bar liquid-surface liquid-glint">
-      <div class="active-lens liquid-glint" id="activeLens"></div>
-      <button class="nav-btn active" id="navChats" onclick="moveTab(0, this)">
-        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span class="nav-label">Chats</span>
-      </button>
-      <button class="nav-btn" onclick="moveTab(1, this); openEditor()">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span class="nav-label">New</span>
-      </button>
-      <button class="nav-btn" onclick="moveTab(2, this); openSettings()">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span class="nav-label">Settings</span>
-      </button>
-    </div>
-  </nav>
+    <nav class="nav-wrapper">
+        <div class="glass-bar liquid-surface liquid-glint">
+            <div class="active-lens liquid-glint" id="activeLens"></div>
+            <button class="nav-btn active" id="navChats" onclick="moveTab(0, this)">
+                <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span class="nav-label">Chats</span>
+            </button>
+            <button class="nav-btn" onclick="moveTab(1, this); openEditor()">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span class="nav-label">New</span>
+            </button>
+            <button class="nav-btn" onclick="moveTab(2, this); openSettings()">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span class="nav-label">Settings</span>
+            </button>
+        </div>
+    </nav>
 </section>
 
 <!-- ===== SCREEN 2: DIALOG ===== -->
 <section class="screen screen-chat" id="screenChat">
-  <header class="chat-header liquid-surface liquid-glint">
-    <button class="back-btn" onclick="closeChat()">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-      <span class="back-text">Back</span>
-    </button>
-    <div class="chat-header-center">
-      <div class="chat-header-title" id="chatTitle">Character</div>
-      <div class="chat-header-sub" id="chatSub">local AI</div>
-    </div>
-    <div class="header-avatar" id="chatAvatar">?</div>
-    <div class="menu-wrap">
-      <button class="icon-btn" onclick="toggleMenu(event)" title="Chat options">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
-      </button>
-      <div class="menu liquid-surface liquid-glint" id="chatMenu">
-        <button onclick="closeMenu(); openEditor(C && C.id)">
-          <svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-          Edit character
+    <header class="chat-header liquid-surface liquid-glint">
+        <button class="back-btn" onclick="closeChat()">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            <span class="back-text">Back</span>
         </button>
-        <button onclick="closeMenu(); resetChat()">
-          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-          Reset chat
+        <div class="chat-header-center">
+            <div class="chat-header-title" id="chatTitle">Character</div>
+            <div class="chat-header-sub" id="chatSub">local AI</div>
+        </div>
+        <div class="header-avatar" id="chatAvatar">?</div>
+        <div class="menu-wrap">
+            <button class="icon-btn" onclick="toggleMenu(event)" title="Chat options">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+            </button>
+            <div class="menu liquid-surface liquid-glint" id="chatMenu">
+                <button onclick="closeMenu(); openEditor(C && C.id)">
+                    <svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                    Edit character
+                </button>
+                <button onclick="closeMenu(); resetChat()">
+                    <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                    Reset chat
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="messages-area" id="messagesArea"></div>
+
+    <div class="input-bar-wrap">
+        <div class="input-pill liquid-surface liquid-glint">
+            <input type="text" class="chat-input" id="msgInput" placeholder="Message or *action*…"
+                   onkeydown="if(event.key==='Enter') sendMsg()" />
+        </div>
+        <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
-      </div>
     </div>
-  </header>
-
-  <div class="messages-area" id="messagesArea"></div>
-
-  <div class="input-bar-wrap">
-    <div class="input-pill liquid-surface liquid-glint">
-      <input type="text" class="chat-input" id="msgInput" placeholder="Message or *action*…"
-             onkeydown="if(event.key==='Enter') sendMsg()" />
-    </div>
-    <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="Send" disabled>
-      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-    </button>
-  </div>
 </section>
 
 <!-- ===== CHARACTER EDITOR ===== -->
 <div class="modal-overlay hidden" id="editorModal">
-  <div class="modal">
-    <h2 id="editorTitle">New character</h2>
-    <div class="av-prev" id="avPrev" onclick="document.getElementById('avInp').click()" title="Upload avatar">+</div>
-    <input type="file" id="avInp" accept="image/*" style="display:none" onchange="upAv(event)">
-    <input type="text" id="cName" placeholder="Name">
-    <input type="text" id="cShort" placeholder="Short description (optional)">
-    <textarea id="cFull" rows="4" placeholder="Personality, background, speaking style"></textarea>
-    <textarea id="cGreet" rows="2" placeholder="Greeting — first message, *actions* welcome"></textarea>
-    <div class="hint">Name and greeting are required. Everything runs locally.</div>
-    <div class="modal-acts">
-      <button class="btn danger hidden" id="delCharBtn" onclick="delChar()">Delete</button>
-      <button class="btn" onclick="closeEditor()">Cancel</button>
-      <button class="btn accent" id="saveCharBtn" onclick="saveChar()">Save</button>
+    <div class="modal">
+        <h2 id="editorTitle">New character</h2>
+        <div class="av-prev" id="avPrev" onclick="document.getElementById('avInp').click()" title="Upload avatar">+</div>
+        <input type="file" id="avInp" accept="image/*" style="display:none" onchange="upAv(event)">
+        <input type="text" id="cName" placeholder="Name">
+        <input type="text" id="cShort" placeholder="Short description (optional)">
+        <textarea id="cFull" rows="4" placeholder="Personality, background, speaking style"></textarea>
+        <textarea id="cGreet" rows="2" placeholder="Greeting — first message, *actions* welcome"></textarea>
+        <div class="hint">Name and greeting are required. Everything runs locally.</div>
+        <div class="modal-acts">
+            <button class="btn danger hidden" id="delCharBtn" onclick="delChar()">Delete</button>
+            <button class="btn" onclick="closeEditor()">Cancel</button>
+            <button class="btn accent" id="saveCharBtn" onclick="saveChar()">Save</button>
+        </div>
     </div>
-  </div>
 </div>
 
 <!-- ===== SETTINGS ===== -->
 <div class="modal-overlay hidden" id="settingsModal">
-  <div class="modal">
-    <h2>Settings</h2>
+    <div class="modal">
+        <h2>Settings</h2>
 
-    <h3>Appearance</h3>
-    <div class="seg" id="themeSeg">
-      <button id="themeLight" onclick="setTheme('light')">☀️ Light</button>
-      <button id="themeDark" onclick="setTheme('dark')">🌙 Dark</button>
+        <h3>Appearance</h3>
+        <div class="seg" id="themeSeg">
+            <button id="themeLight" onclick="setTheme('light')">☀️ Light</button>
+            <button id="themeDark" onclick="setTheme('dark')">🌙 Dark</button>
+        </div>
+
+        <h3>Chat background</h3>
+        <div class="hint">By default each chat shows your companion's avatar behind the messages. Upload an image to set one background for all chats instead (high resolution, up to 2048 px).</div>
+        <div style="display:flex; gap:8px;">
+            <button class="btn" style="flex:1" onclick="document.getElementById('bgInp').click()">Upload image</button>
+            <button class="btn" style="flex:1" onclick="resetBg()">Default</button>
+        </div>
+        <input type="file" id="bgInp" accept="image/*" style="display:none" onchange="upBg(event)">
+
+        <h3 id="modelSection">Model</h3>
+        <div class="hint" id="modelState">…</div>
+        <div style="display:flex; gap:8px;">
+            <button class="btn accent" style="flex:1" onclick="loadModel()">Load into memory</button>
+            <button class="btn" style="flex:1" onclick="unloadModel()">Unload</button>
+        </div>
+        <div class="hint" style="margin-top:12px;">No model yet? Download the recommended one — Lunar-Stheno 8B (Q4_K_M, ~4.9 GB). It will be saved to models/ automatically.</div>
+        <input type="text" id="dlUrl" placeholder="Or paste a direct .gguf link (Hugging Face)">
+        <div class="progress-track"><div class="progress-fill" id="dlBar"></div></div>
+        <div class="hint" id="dlText"></div>
+        <button class="btn accent block" id="dlBtn" onclick="startDownload()">⬇ Download model</button>
+
+        <h3>Phone</h3>
+        <div class="hint">Same Wi-Fi as this computer. Scan the QR with the Zerkalo Android app — it connects automatically.</div>
+        <button class="btn block" onclick="closeSettings(); showQr()">Show QR code</button>
+
+        <div class="modal-acts">
+            <button class="btn" onclick="closeSettings()">Close</button>
+        </div>
     </div>
-
-    <h3>Chat background</h3>
-    <div class="hint">By default each chat shows your companion's avatar behind the messages. Upload an image to set one background for all chats instead (high resolution, up to 2048 px).</div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn" style="flex:1" onclick="document.getElementById('bgInp').click()">Upload image</button>
-      <button class="btn" style="flex:1" onclick="resetBg()">Default</button>
-    </div>
-    <input type="file" id="bgInp" accept="image/*" style="display:none" onchange="upBg(event)">
-
-    <h3 id="modelSection">Model</h3>
-    <div class="hint" id="modelState">…</div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn accent" style="flex:1" onclick="loadModel()">Load into memory</button>
-      <button class="btn" style="flex:1" onclick="unloadModel()">Unload</button>
-    </div>
-    <div class="hint" style="margin-top:12px;">No model yet? Download the recommended one — Lunar-Stheno 8B (Q4_K_M, ~4.9 GB). It will be saved to models/ automatically.</div>
-    <input type="text" id="dlUrl" placeholder="Or paste a direct .gguf link (Hugging Face)">
-    <div class="progress-track"><div class="progress-fill" id="dlBar"></div></div>
-    <div class="hint" id="dlText"></div>
-    <button class="btn accent block" id="dlBtn" onclick="startDownload()">⬇ Download model</button>
-
-    <h3>Phone</h3>
-    <div class="hint">Same Wi-Fi as this computer. Scan the QR with the Zerkalo Android app — it connects automatically.</div>
-    <button class="btn block" onclick="closeSettings(); showQr()">Show QR code</button>
-
-    <div class="modal-acts">
-      <button class="btn" onclick="closeSettings()">Close</button>
-    </div>
-  </div>
 </div>
 
 <!-- ===== QR ===== -->
 <div class="modal-overlay hidden" id="qrModal">
-  <div class="modal" style="max-width:340px;">
-    <h2>Connect phone</h2>
-    <div class="qr-box" id="qrBox">…</div>
-    <div class="qr-link" id="qrLink"></div>
-    <div class="modal-acts">
-      <button class="btn" onclick="closeQr()">Close</button>
+    <div class="modal" style="max-width:340px;">
+        <h2>Connect phone</h2>
+        <div class="qr-box" id="qrBox">…</div>
+        <div class="qr-link" id="qrLink"></div>
+        <div class="modal-acts">
+            <button class="btn" onclick="closeQr()">Close</button>
+        </div>
     </div>
-  </div>
 </div>
 
 <script>
@@ -815,9 +816,38 @@
 
     async function copyMsg(i) {
         const m = currentHistory[i];
-        if (!m) return;
-        try { await navigator.clipboard.writeText(m.content); } catch (e) {}
+        if (!m || !m.content) return;
+        const text = String(m.content);
+
+        // 1. Нативный мост для Android APK (работает безотказно)
+        if (window.ZerkaloAndroid && typeof window.ZerkaloAndroid.copyText === 'function') {
+            window.ZerkaloAndroid.copyText(text);
+            return;
+        }
+
+        // 2. Современный Clipboard API (для HTTPS и localhost на ПК)
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+        } catch (e) {}
+
+        // 3. Запасной способ для HTTP в локальной Wi-Fi сети
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+            document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
     }
+
 
     // ===== Send =====
     sendMsg = async function() {
