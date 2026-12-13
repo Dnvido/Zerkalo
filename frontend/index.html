@@ -369,6 +369,7 @@
             padding: 20px;
         }
         .modal-overlay.hidden { display: none; }
+        #qrModal { z-index: 130; }
         .modal {
             width: 100%; max-width: 400px; max-height: 88dvh; overflow-y: auto;
             border-radius: 24px; padding: 22px;
@@ -430,7 +431,6 @@
         .qr-box svg { max-width: 100%; height: auto; }
         .qr-link { font-size: 11px; color: var(--text-2); word-break: break-all; text-align: center; }
     </style>
-    <base target="_blank">
 </head>
 <body>
 
@@ -561,7 +561,7 @@
 
         <h3>Phone</h3>
         <div class="hint">Same Wi-Fi as this computer. Scan the QR with the Zerkalo Android app — it connects automatically.</div>
-        <button class="btn block" onclick="closeSettings(); showQr()">Show QR code</button>
+        <button class="btn block" onclick="showQr()">Show QR code</button>
 
         <div class="modal-acts">
             <button class="btn" onclick="closeSettings()">Close</button>
@@ -1058,7 +1058,10 @@
     // ===== Settings =====
     function openSettings(section) {
         document.getElementById('settingsModal').classList.remove('hidden');
-        setTheme(localStorage.getItem('zerkalo_theme') || 'light');
+        // Только синхронизируем кнопки: не сбрасываем автоматическую системную тему.
+        const currentTheme = document.documentElement.dataset.theme || 'light';
+        document.getElementById('themeLight').classList.toggle('active', currentTheme === 'light');
+        document.getElementById('themeDark').classList.toggle('active', currentTheme === 'dark');
         refreshModelStatus();
         pollDownload();
         if (section === 'model') {
@@ -1150,6 +1153,8 @@
 
     // ===== QR =====
     async function showQr() {
+        // Одна функция вместо цепочки inline-обработчиков: надёжно и в Android WebView.
+        document.getElementById('settingsModal').classList.add('hidden');
         document.getElementById('qrModal').classList.remove('hidden');
         const box = document.getElementById('qrBox');
         const link = document.getElementById('qrLink');
@@ -1163,7 +1168,10 @@
             box.innerHTML = '<div class="hint">❌ ' + escapeHtml(e.message) + '</div>';
         }
     }
-    function closeQr() { document.getElementById('qrModal').classList.add('hidden'); }
+    function closeQr() {
+        document.getElementById('qrModal').classList.add('hidden');
+        navHome();
+    }
 
     // ===== Modal dismiss helpers =====
     [['editorModal', closeEditor], ['settingsModal', closeSettings], ['qrModal', closeQr]].forEach(([id, fn]) => {

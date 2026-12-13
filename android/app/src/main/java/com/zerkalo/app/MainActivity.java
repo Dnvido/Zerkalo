@@ -3,6 +3,8 @@ package com.zerkalo.app;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -15,6 +17,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
@@ -66,6 +69,8 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true); // токен живёт в localStorage
+        // Нативный буфер обмена: Clipboard API недоступен на локальном HTTP в WebView.
+        web.addJavascriptInterface(new AndroidBridge(), "ZerkaloAndroid");
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -90,7 +95,11 @@ public class MainActivity extends Activity {
         gear.setTextSize(18);
         gear.setAlpha(0.35f);
         gear.setBackgroundColor(Color.TRANSPARENT);
-        gear.setLayoutParams(new FrameLayout.LayoutParams(dp(48), dp(48), Gravity.TOP | Gravity.END));
+        FrameLayout.LayoutParams gearLp = new FrameLayout.LayoutParams(
+                dp(48), dp(48), Gravity.TOP | Gravity.END);
+        // Правка из 0.5.26: не перекрывать верхнюю часть интерфейса и чат.
+        gearLp.topMargin = dp(46);
+        gear.setLayoutParams(gearLp);
         gear.setOnClickListener(v -> showServerDialog());
         root.addView(gear);
 
@@ -214,7 +223,11 @@ public class MainActivity extends Activity {
         // Значения констант zxing Intents.Scan (PROMPT_MESSAGE / BEEP_ENABLED / SCAN_RESULT)
         intent.putExtra("PROMPT_MESSAGE", "Наведите на QR из Zerkalo");
         intent.putExtra("BEEP_ENABLED", false);
-        startActivityForResult(intent, REQ_SCAN);
+        try {
+            startActivityForResult(intent, REQ_SCAN);
+        } catch (Exception e) {
+            toast("Не удалось открыть сканер QR");
+        }
     }
 
     private void showServerDialog() {
@@ -239,6 +252,19 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    /** Мост, который вызывает copyMsg() во встроенном index.html. */
+    private class AndroidBridge {
+        @JavascriptInterface
+        public void copyText(String text) {
+            runOnUiThread(() -> {
+                ClipboardManager clipboard =
+                        (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                clipboard.setPrimaryClip(ClipData.newPlainText("Zerkalo message", text));
+                toast("Скопировано");
+            });
+        }
+    }
+
     private void toast(String msg) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
@@ -250,6 +276,8 @@ public class MainActivity extends Activity {
         if (requestCode == REQ_CAMERA && grantResults.length > 0
                 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             startQr();
+        } else if (requestCode == REQ_CAMERA) {
+            toast("Для сканирования QR нужно разрешить камеру");
         }
     }
 
