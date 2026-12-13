@@ -1,6 +1,4 @@
-plugins {
-    id 'com.android.application'
-}
+plugins { id 'com.android.application' }
 
 android {
     namespace 'com.zerkalo.app'
@@ -10,25 +8,12 @@ android {
         applicationId "com.zerkalo.app"
         minSdk 24
         targetSdk 34
-        versionCode 6
-        versionName "0.5.26"
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled false
-        }
-        debug {
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        versionCode 1
+        versionName "0.1.0"
     }
 }
 
 dependencies {
-    // QR-сканер для ScannerActivity (com.journeyapps.barcodescanner)
+    // QR-сканер для ссылки с токеном
     implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
 }

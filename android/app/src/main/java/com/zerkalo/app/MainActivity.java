@@ -3,8 +3,6 @@ package com.zerkalo.app;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -17,7 +15,6 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
@@ -29,6 +26,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+
 
 /**
  * Zerkalo — тонкая WebView-обёртка над сервером на ПК.
@@ -67,19 +66,6 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true); // токен живёт в localStorage
-
-        // Нативный мост для копирования в системный буфер обмена Android
-        web.addJavascriptInterface(new Object() {
-            @JavascriptInterface
-            public void copyText(String text) {
-                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm != null && text != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("Zerkalo", text));
-                }
-                runOnUiThread(() -> toast("Скопировано"));
-            }
-        }, "ZerkaloAndroid");
-
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -99,16 +85,12 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Сдвинули шестерёнку ниже верхней плашки "Model ready", чтобы не наезжала
         Button gear = new Button(this);
         gear.setText("⚙");
-        gear.setTextSize(16);
-        gear.setAlpha(0.32f);
+        gear.setTextSize(18);
+        gear.setAlpha(0.35f);
         gear.setBackgroundColor(Color.TRANSPARENT);
-        FrameLayout.LayoutParams gp = new FrameLayout.LayoutParams(dp(40), dp(40), Gravity.TOP | Gravity.END);
-        gp.topMargin = dp(46);
-        gp.rightMargin = dp(4);
-        gear.setLayoutParams(gp);
+        gear.setLayoutParams(new FrameLayout.LayoutParams(dp(48), dp(48), Gravity.TOP | Gravity.END));
         gear.setOnClickListener(v -> showServerDialog());
         root.addView(gear);
 
@@ -178,7 +160,7 @@ public class MainActivity extends Activity {
         box.addView(hint, hp);
 
         EditText input = new EditText(this);
-        input.setHint("http://192.168.1…");
+        input.setHint("http://192.168.1.50:3000/?token=…");
         input.setTextColor(Color.WHITE);
         input.setHintTextColor(MUTED);
         input.setSingleLine(true);
@@ -227,7 +209,9 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
             return;
         }
+        // Свой экран сканера — без внешних интентов и вылетов
         Intent intent = new Intent(this, ScannerActivity.class);
+        // Значения констант zxing Intents.Scan (PROMPT_MESSAGE / BEEP_ENABLED / SCAN_RESULT)
         intent.putExtra("PROMPT_MESSAGE", "Наведите на QR из Zerkalo");
         intent.putExtra("BEEP_ENABLED", false);
         startActivityForResult(intent, REQ_SCAN);
@@ -272,6 +256,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == REQ_FILE) {
+            // выбор файла (аватарка)
             if (fileCallback != null) {
                 Uri[] res = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
                 fileCallback.onReceiveValue(res);
