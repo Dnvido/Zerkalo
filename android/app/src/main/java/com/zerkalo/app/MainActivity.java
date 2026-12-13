@@ -30,8 +30,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
-
 /**
  * Zerkalo — тонкая WebView-обёртка над сервером на ПК.
  * Сервер и модель работают на компьютере, приложение только
@@ -69,8 +67,19 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true); // токен живёт в localStorage
-        // Нативный буфер обмена: Clipboard API недоступен на локальном HTTP в WebView.
-        web.addJavascriptInterface(new AndroidBridge(), "ZerkaloAndroid");
+
+        // Нативный мост для копирования в системный буфер обмена Android
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void copyText(String text) {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null && text != null) {
+                    cm.setPrimaryClip(ClipData.newPlainText("Zerkalo", text));
+                }
+                runOnUiThread(() -> toast("Скопировано"));
+            }
+        }, "ZerkaloAndroid");
+
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -90,16 +99,16 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+        // Сдвинули шестерёнку ниже верхней плашки "Model ready", чтобы не наезжала
         Button gear = new Button(this);
         gear.setText("⚙");
-        gear.setTextSize(18);
-        gear.setAlpha(0.35f);
+        gear.setTextSize(16);
+        gear.setAlpha(0.32f);
         gear.setBackgroundColor(Color.TRANSPARENT);
-        FrameLayout.LayoutParams gearLp = new FrameLayout.LayoutParams(
-                dp(48), dp(48), Gravity.TOP | Gravity.END);
-        // Правка из 0.5.26: не перекрывать верхнюю часть интерфейса и чат.
-        gearLp.topMargin = dp(46);
-        gear.setLayoutParams(gearLp);
+        FrameLayout.LayoutParams gp = new FrameLayout.LayoutParams(dp(40), dp(40), Gravity.TOP | Gravity.END);
+        gp.topMargin = dp(46);
+        gp.rightMargin = dp(4);
+        gear.setLayoutParams(gp);
         gear.setOnClickListener(v -> showServerDialog());
         root.addView(gear);
 
@@ -169,7 +178,7 @@ public class MainActivity extends Activity {
         box.addView(hint, hp);
 
         EditText input = new EditText(this);
-        input.setHint("http://192.168.1.50:3000/?token=…");
+        input.setHint("http://192.168.1…");
         input.setTextColor(Color.WHITE);
         input.setHintTextColor(MUTED);
         input.setSingleLine(true);
@@ -218,16 +227,10 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
             return;
         }
-        // Свой экран сканера — без внешних интентов и вылетов
         Intent intent = new Intent(this, ScannerActivity.class);
-        // Значения констант zxing Intents.Scan (PROMPT_MESSAGE / BEEP_ENABLED / SCAN_RESULT)
         intent.putExtra("PROMPT_MESSAGE", "Наведите на QR из Zerkalo");
         intent.putExtra("BEEP_ENABLED", false);
-        try {
-            startActivityForResult(intent, REQ_SCAN);
-        } catch (Exception e) {
-            toast("Не удалось открыть сканер QR");
-        }
+        startActivityForResult(intent, REQ_SCAN);
     }
 
     private void showServerDialog() {
@@ -252,19 +255,6 @@ public class MainActivity extends Activity {
                 .show();
     }
 
-    /** Мост, который вызывает copyMsg() во встроенном index.html. */
-    private class AndroidBridge {
-        @JavascriptInterface
-        public void copyText(String text) {
-            runOnUiThread(() -> {
-                ClipboardManager clipboard =
-                        (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                clipboard.setPrimaryClip(ClipData.newPlainText("Zerkalo message", text));
-                toast("Скопировано");
-            });
-        }
-    }
-
     private void toast(String msg) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
@@ -276,15 +266,12 @@ public class MainActivity extends Activity {
         if (requestCode == REQ_CAMERA && grantResults.length > 0
                 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             startQr();
-        } else if (requestCode == REQ_CAMERA) {
-            toast("Для сканирования QR нужно разрешить камеру");
         }
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == REQ_FILE) {
-            // выбор файла (аватарка)
             if (fileCallback != null) {
                 Uri[] res = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
                 fileCallback.onReceiveValue(res);
