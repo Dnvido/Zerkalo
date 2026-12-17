@@ -75,6 +75,9 @@ pub struct CharacterUpdate {
 #[derive(Debug, Deserialize)]
 pub struct MessageReq {
     pub message: String,
+    /// true при повторной генерации: последнее сообщение пользователя уже в истории
+    #[serde(default)]
+    pub regenerate: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -689,7 +692,7 @@ async fn chat(
     Json(r): Json<MessageReq>,
 ) -> Response {
     // 1) Достаём всё нужное под мьютексом
-    let (system_prompt, char_name, temperature, max_tokens, hist_snapshot, model, backend, n_ctx) = {
+    let (system_prompt, char_name, temperature, max_tokens, mut hist_snapshot, model, backend, n_ctx) = {
         let s = st.lock().unwrap();
         let Some(model) = s.model.clone() else {
             return err(StatusCode::BAD_REQUEST, "Модель не загружена".into());
@@ -723,6 +726,22 @@ async fn chat(
             s.n_ctx,
         )
     };
+
+    // При регенерации последний user-текст уже лежит в истории. Убираем его
+    // из снимка только для построения prompt, чтобы не продублировать реплику.
+    if r.regenerate {
+        let can_regenerate = matches!(
+            hist_snapshot.last(),
+            Some(m) if m.role == "user" && m.content == r.message
+        );
+        if !can_regenerate {
+            return err(
+                StatusCode::BAD_REQUEST,
+                "Последнее сообщение пользователя для регенерации не найдено".into(),
+            );
+        }
+        hist_snapshot.pop();
+    }
 
     let max_prompt_chars = (n_ctx as usize * 3)
         .saturating_sub(max_tokens as usize * 3)
@@ -832,10 +851,12 @@ async fn chat(
 
     {
         let mut s = st.lock().unwrap();
-        s.cm.hist.push(Message {
-            role: "user".into(),
-            content: r.message,
-        });
+        if !r.regenerate {
+            s.cm.hist.push(Message {
+                role: "user".into(),
+                content: r.message,
+            });
+        }
         s.cm.hist.push(Message {
             role: "assistant".into(),
             content: response_text.clone(),
